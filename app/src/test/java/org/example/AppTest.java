@@ -3,12 +3,88 @@
  */
 package org.example;
 
-import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.Test;
 
-class AppTest {
-    @Test void appHasAGreeting() {
-        App classUnderTest = new App();
-        assertNotNull(classUnderTest.getGreeting(), "app should have a greeting");
+public class AppTest {
+    private final App app = new App();
+    // Tests that function correctly finds minimum value
+    public void testMinimumUsingForLoop() {
+        int[] nums = {5, 2, 9, -1, 3};
+        assertEquals(-1, app.minimumUsingForLoop(nums));
+    }
+
+    // Tests that function correctly finds maximum value
+    @Test
+    public void testMaximumUsingForLoop() {
+        int[] nums = {5, 2, 9, -1, 3};
+        assertEquals(9, app.maximumUsingForLoop(nums));
+    }
+
+    // Tests that function correctly finds sum of values
+    @Test
+    public void testSumUsingForLoop() {
+        int[] nums = {1, 2, 3, 4};
+        assertEquals(10, app.sumUsingForLoop(nums));
+    }
+
+    // Tests that function correctly finds average of values
+    @Test
+    public void testAverageUsingForLoop() {
+        int[] nums = {2, 4, 6, 8};
+        assertEquals(5.0, app.averageUsingForLoop(nums));
+    }
+
+    // Tests that function correctly finds minimum value using stream
+    @Test
+    public void testMinimumUsingStream() {
+        int[] nums = {10, -5, 7, 3};
+        assertEquals(-5, app.minimumUsingStream(nums));
+    }
+
+    // Tests that function correctly finds maximum value using stream
+    @Test
+    public void testMaximumUsingStream() {
+        int[] nums = {10, -5, 7, 3};
+        assertEquals(10, app.maximumUsingStream(nums));
+    }
+
+    // Tests that function correctly finds sum of values using stream
+    @Test
+    public void testSumUsingStream() {
+        int[] nums = {5, 5, 5};
+        assertEquals(15, app.sumUsingStream(nums));
+    }
+
+    // Tests that function correctly finds average of values using stream
+    @Test
+    public void testAverageUsingStream() {
+        int[] nums = {1, 2, 3, 4};
+        assertEquals(2.5, app.averageUsingStream(nums));
+    }
+
+    // Tests the edge case of a single element array
+    @Test
+    public void testSingleElementArray() {
+        int[] nums = {42};
+        assertEquals(42, app.minimumUsingForLoop(nums));
+        assertEquals(42, app.maximumUsingForLoop(nums));
+        assertEquals(42, app.sumUsingForLoop(nums));
+        assertEquals(42.0, app.averageUsingForLoop(nums));
+
+        assertEquals(42, app.minimumUsingStream(nums));
+        assertEquals(42, app.maximumUsingStream(nums));
+        assertEquals(42, app.sumUsingStream(nums));
+        assertEquals(42.0, app.averageUsingStream(nums));
+    }
+
+    // Tests the edge case of negative numbers
+    @Test
+    public void testNegativeNumbers() {
+        int[] nums = {-10, -20, -3, -7};
+        assertEquals(-20, app.minimumUsingStream(nums));
+        assertEquals(-3, app.maximumUsingStream(nums));
+        assertEquals(-40, app.sumUsingStream(nums));
+        assertEquals(-10.0, app.averageUsingStream(nums));
     }
 }

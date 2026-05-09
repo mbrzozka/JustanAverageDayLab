@@ -3,12 +3,66 @@
  */
 package org.example;
 
+import java.util.Arrays;
+
 public class App {
-    public String getGreeting() {
-        return "Hello World!";
+    // Find minimum value in integer array using for loop
+    public int minimumUsingForLoop(int[] nums) {
+        int min = nums[0];
+        for (int i = 1; i < nums.length; i++) {
+            if (nums[i] < min) {
+                min = nums[i];
+            }
+        }
+        return min;
     }
 
-    public static void main(String[] args) {
-        System.out.println(new App().getGreeting());
+    // Find maximum value in integer array using for loop
+    public int maximumUsingForLoop(int[] nums) {
+        int max = nums[0];
+        for (int i = 1; i < nums.length; i++) {
+            if (nums[i] > max) {
+                max = nums[i];
+            }
+        }
+        return max;
+    }
+
+    // Find sum of values in integer array using for loop
+    public int sumUsingForLoop(int[] nums) {
+        int total = 0;
+        for (int i = 0; i < nums.length; i++) {
+            total += nums[i];
+        }
+        return total;
+    }
+
+    // Find average of values in integer array using for loop
+    public double averageUsingForLoop(int[] nums) {
+        int total = 0;
+        for (int i = 0; i < nums.length; i++) {
+            total += nums[i];
+        }
+        return (double) total / nums.length;
+    }
+
+    // Find minimum value in integer array using stream
+    public int minimumUsingStream(int[] nums) {
+        return Arrays.stream(nums).min().getAsInt();
+    }
+
+    // Find maximum value in integer array using stream
+    public int maximumUsingStream(int[] nums) {
+        return Arrays.stream(nums).max().getAsInt();
+    }
+
+    // Find sum of values in integer array using stream
+    public int sumUsingStream(int[] nums) {
+        return Arrays.stream(nums).sum();
+    }
+
+    // Find average of values in integer array using stream
+    public double averageUsingStream(int[] nums) {
+        return Arrays.stream(nums).average().getAsDouble();
     }
 }
